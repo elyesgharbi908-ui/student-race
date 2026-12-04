@@ -179,7 +179,7 @@ function host(){
   var r=el("div",{class:"row",style:"margin-top:14px"});
   var cp=el("button",{text:"Copy link",onclick:function(){try{navigator.clipboard.writeText(link);cp.textContent="Copied"}catch(e){}}});
   r.appendChild(cp);
-  if(b&&b.status==="lobby")r.appendChild(el("button",{class:"main",text:"Start the race",onclick:function(){sendMsg({t:"start"})},disabled:b.players.length?null:"disabled"}));
+  if(b&&b.status==="lobby"){var sb=el("button",{class:"main",text:b.players.length?"Start the race":"Waiting for the first student...",onclick:function(){sendMsg({t:"start"})}});sb.disabled=!b.players.length;r.appendChild(sb)}
   if(b&&b.status==="running")r.appendChild(el("button",{class:"main",text:"End the race",onclick:function(){sendMsg({t:"end"})}}));
   if(b&&b.status==="ended")r.appendChild(el("button",{class:"main",text:"Play again (same questions)",onclick:function(){sendMsg({t:"again"})}}));
   r.appendChild(el("button",{text:"New game",onclick:function(){wantReconnect=false;store("race-host",null);if(ws)ws.close();ws=null;S={view:"setup",points:S.points,target:S.target};render()}}));
